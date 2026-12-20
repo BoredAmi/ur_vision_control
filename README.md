@@ -88,11 +88,11 @@ python3 -c "import cv2; d = cv2.aruco.Dictionary_get(cv2.aruco.DICT_4X4_50); cv2
 - `framerate`: `30.0`
 - `pixel_format`: `yuyv2rgb`
 
-## Playing a test recording
+## Playing the test recording
 
-Once you record a bag into `bags/` (recommended: 320x180, ~10 fps, zstd compression, under 50 MB):
+`bags/aruco_demo` is a synthetic 10 s recording (`320x180`, 10 fps, zstd compressed, 65.5 KiB) with a `DICT_4X4_50` marker (ID `0`) moving smoothly from the top half to the bottom half, then disappearing. Play it back without a camera:
 
 ```bash
 ros2 launch ur_vision_control control.launch.py mode:=aruco camera:=false
-ros2 bag play bags/<recording_name> --loop
+ros2 bag play bags/aruco_demo --loop
 ```
